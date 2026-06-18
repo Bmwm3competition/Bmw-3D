@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurador & Test Drive BMW</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <div id="screen-selection" class="screen active">
+        <h1>Selecione sua BMW</h1>
+        <select id="car-model">
+            <option value="320i">BMW 320i</option>
+            <option value="M2">BMW M2</option>
+            <option value="M3">BMW M3</option>
+            <option value="M4">BMW M4</option>
+            <option value="M5">BMW M5</option>
+            <option value="X1">BMW X1</option>
+            <option value="X4">BMW X4</option>
+            <option value="X6">BMW X6</option>
+            <option value="X7">BMW X7</option>
+        </select>
+        <button onclick="nextStep('customization')">Avançar para Personalização</button>
+    </div>
+
+    <div id="screen-customization" class="screen">
+        <h2>Personalize seu Carro</h2>
+        <label>Cor Externa:</label>
+        <select id="car-color" onchange="updateCarVisual()">
+            <option value="0xffffff">Branco Alpino</option>
+            <option value="0x000000">Preto Safira</option>
+            <option value="0x0066cc">Azul Portimão</option>
+            <option value="0xcc0000">Vermelho Melbourne</option>
+        </select>
+        <button onclick="startTestDrive()">Confirmar e Ligar Motor</button>
+    </div>
+
+    <div id="screen-drive" class="screen interface-overlay">
+        <div id="hud">
+            <h3 id="hud-model">BMW</h3>
+            <p>Status: <span id="engine-status" style="color: red;">Desligado</span></p>
+            <p>Modo: <span id="drive-mode">Comfort</span></p>
+            <p>Distância Percorrida: <span id="distance">0.0</span> km</p>
+        </div>
+
+        <div id="controls-overlay">
+            <button onclick="toggleEngine()">Ligar/Desligar</button>
+            <button onclick="changeCamera()">Mudar Câmera (360/Interna)</button>
+            <button onclick="changeMode()">Mudar Modo</button>
+            <button id="btn-drive" onclick="drive()" disabled style="background: #444;">Acelerar (Manter Pressionado)</button>
+        </div>
+    </div>
+
+    <div id="screen-accessories" class="screen">
+        <h2>Pit Stop: Escolha seus Acessórios</h2>
+        <p>Você andou 1.5 km! Adicione opcionais ao veículo:</p>
+        <div class="options-container">
+            <input type="checkbox" id="acc1"> <label for="acc1">Aerofólio Esportivo M</label><br><br>
+            <input type="checkbox" id="acc2"> <label for="acc2">Teto Solar Panorâmico</label>
+        </div>
+        <button onclick="resumeDrive()">Continuar Test Drive (+2 km)</button>
+    </div>
+
+    <div id="screen-payment" class="screen">
+        <h2>Área de Pagamento</h2>
+        <p id="summary-text">Resumo do seu pedido...</p>
+        <button onclick="finishOrder()">Finalizar Compra</button>
+    </div>
+
+    <div id="screen-success" class="screen">
+        <h2>Obrigado pela compra!</h2>
+        <p class="success-message">Seu carro personalizado chegará em 10 dias.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
